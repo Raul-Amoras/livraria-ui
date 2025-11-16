@@ -1,0 +1,24 @@
+<div class="sidenav bg-[#263238] transition-all duration-[400ms] ease-in fixed z-10 top-0  h-screen shadow-[0.063rem_0_1.25rem_0_#8690a3]"
+     [ngClass]="collapsed ? 'sidenav-collapsed w-80' : 'w-20'"
+>
+  <div class="logo-container flex items-center p-4 pb-0">
+    <button class="logo bg-white justify-center items-center text-center w-12 min-w-12 rounded-full h-auto font-black cursor-pointer border-none"
+    (click)="toggleMenu()"
+    >
+      <span class="material-symbols-outlined text-5xl"> face_6 </span></button>
+    <span id="logo-text" class="ml-6 text-3xl font-bold text-white" *ngIf="collapsed">Usuario</span>
+    <button id="btn-close" class="ml-auto cursor-pointer w-8 h-8 rounded-[50%] bg-transparent border border-none" *ngIf="collapsed"
+    (click)="closeMenu()"
+    >
+      <span class="material-symbols-outlined text-white text-3xl"> close </span>
+    </button>
+  </div>
+  <ul class="sidenav-nav list-none p-4 m-0 flex flex-col items-center h-[calc(100% - 3.65rem)] cursor-pointer" [ngClass]="collapsed ? 'sidenav-collapsed w-80' : 'w-20'">
+    <li class="sidenav-nav-item w-full mb-3 " *ngFor="let item of navigationData">
+      <a class="sidenav-nav-link flex items-center h-12 rounded-lg font-medium hover:bg-white hover:text-black text-[#f3f3f3] no-underline transition-[color] duration-300 ease" [routerLink]="item.routeLink">
+        <i class="sidenav-link-icon material-symbols-outlined text-3xl w-8 my-0 mx-2 text-center">{{item.icone}}</i>
+        <span class="sidenav-link-text w-full ml-6 text-2xl" *ngIf="collapsed" >{{item.label}}</span>
+      </a>
+    </li>
+  </ul>
+</div>
